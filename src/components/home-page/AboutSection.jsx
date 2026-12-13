@@ -1,17 +1,71 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Canvas, useFrame } from '@react-three/fiber';
-import { Float, RoundedBox } from '@react-three/drei';
-import { ArrowRight } from 'lucide-react';
-import groupCampusImg from '../../assets/images/about-group.jpg'; // apni single group pic ka path/naam check kar lein
+import {
+  Award,
+  Users,
+  GraduationCap,
+  UserCheck,
+  Trophy,
+  ShieldCheck,
+  ArrowRight,
+} from 'lucide-react';
+import groupCampusImg from '../../assets/images/about-group.jpg';
 
 const STATS = [
-  { id: 'years', value: 20, suffix: '+', label: 'Years of Excellence', color: '#FFD700' },
-  { id: 'faculty', value: 150, suffix: '+', label: 'Dedicated Faculty', color: '#09326C' },
-  { id: 'students', value: 2500, suffix: '+', label: 'Happy Students', color: '#FFD700' },
-  { id: 'ratio', value: 25, suffix: ':1', label: 'Student Teacher Ratio', color: '#041E42' },
-  { id: 'activities', value: 15, suffix: '+', label: 'Sports & Co-curricular Activities', color: '#09326C' },
-  { id: 'safety', value: 100, suffix: '%', label: 'Safe & Secure Campus', color: '#FFD700' },
+  {
+    id: 'years',
+    value: 20,
+    suffix: '+',
+    label: 'Years of Excellence',
+    Icon: Award,
+    accent: 'from-[#FFD700] to-[#f4b400]',
+    iconColor: '#041E42',
+  },
+  {
+    id: 'faculty',
+    value: 150,
+    suffix: '+',
+    label: 'Dedicated Faculty',
+    Icon: Users,
+    accent: 'from-[#09326C] to-[#041E42]',
+    iconColor: '#FFD700',
+  },
+  {
+    id: 'students',
+    value: 2500,
+    suffix: '+',
+    label: 'Happy Students',
+    Icon: GraduationCap,
+    accent: 'from-[#FFD700] to-[#e6b800]',
+    iconColor: '#041E42',
+  },
+  {
+    id: 'ratio',
+    value: 25,
+    suffix: ':1',
+    label: 'Student Teacher Ratio',
+    Icon: UserCheck,
+    accent: 'from-[#041E42] to-[#09326C]',
+    iconColor: '#FFD700',
+  },
+  {
+    id: 'activities',
+    value: 15,
+    suffix: '+',
+    label: 'Sports & Co-curricular Activities',
+    Icon: Trophy,
+    accent: 'from-[#09326C] to-[#134a96]',
+    iconColor: '#FFD700',
+  },
+  {
+    id: 'safety',
+    value: 100,
+    suffix: '%',
+    label: 'Safe & Secure Campus',
+    Icon: ShieldCheck,
+    accent: 'from-[#FFD700] to-[#d9a700]',
+    iconColor: '#041E42',
+  },
 ];
 
 function AnimatedCounter({ target, suffix = '', start }) {
@@ -26,7 +80,6 @@ function AnimatedCounter({ target, suffix = '', start }) {
 
     const tick = (now) => {
       const progress = Math.min((now - startTime) / duration, 1);
-      // easeOutCubic
       const eased = 1 - Math.pow(1 - progress, 3);
       setCount(Math.round(eased * target));
 
@@ -47,64 +100,33 @@ function AnimatedCounter({ target, suffix = '', start }) {
   );
 }
 
-function Mini3DToken({ color = '#FFD700' }) {
-  const meshRef = useRef(null);
-
-  useFrame((_, delta) => {
-    if (!meshRef.current) return;
-    meshRef.current.rotation.y += delta * 0.9;
-    meshRef.current.rotation.x = Math.sin(performance.now() * 0.0015) * 0.25;
-  });
-
+function Stat3DAnimatedIcon({ Icon, accent, iconColor, index }) {
   return (
-    <Float speed={2.2} rotationIntensity={0.4} floatIntensity={0.45}>
-      <RoundedBox
-        ref={meshRef}
-        args={[1.45, 1.45, 0.45]}
-        radius={0.28}
-        smoothness={4}
-      >
-        <meshStandardMaterial
-          color={color}
-          metalness={0.45}
-          roughness={0.25}
-        />
-      </RoundedBox>
-    </Float>
-  );
-}
-
-function Stat3DIcon({ color }) {
-  const [webglFailed, setWebglFailed] = useState(false);
-
-  if (webglFailed) {
-    return (
-      <span
-        className="w-11 h-11 rounded-xl flex items-center justify-center shadow-md border border-[#041E42]/15 shrink-0"
-        style={{ backgroundColor: color }}
-      >
-        <span className="w-3.5 h-3.5 rounded-full bg-[#041E42]" />
-      </span>
-    );
-  }
-
-  return (
-    <div className="w-12 h-12 shrink-0">
-      <Canvas
-        dpr={[1, 2]}
-        camera={{ position: [0, 0, 3.2], fov: 40 }}
-        gl={{ alpha: true, antialias: true }}
-        onCreated={({ gl }) => {
-          gl.domElement.addEventListener('webglcontextlost', (e) => {
-            e.preventDefault();
-            setWebglFailed(true);
-          });
+    <div style={{ perspective: 700 }} className="shrink-0">
+      <motion.div
+        animate={{
+          y: [0, -4, 0],
+          rotateY: [0, 14, 0, -14, 0],
         }}
+        transition={{
+          duration: 3.4 + index * 0.25,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+        whileHover={{
+          scale: 1.14,
+          rotateX: 16,
+          rotateY: 24,
+          z: 20,
+        }}
+        style={{ transformStyle: 'preserve-3d' }}
+        className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${accent} flex items-center justify-center shadow-[0_8px_18px_rgba(4,30,66,0.22)] border border-white/40`}
       >
-        <ambientLight intensity={1.2} />
-        <directionalLight position={[3, 4, 5]} intensity={1.6} />
-        <Mini3DToken color={color} />
-      </Canvas>
+        <Icon
+          className="w-5 h-5"
+          style={{ color: iconColor, transform: 'translateZ(10px)' }}
+        />
+      </motion.div>
     </div>
   );
 }
@@ -118,33 +140,38 @@ export default function AboutSection({ image = groupCampusImg }) {
       id="about"
       className="w-full bg-white py-16 sm:py-20 lg:py-24 overflow-hidden font-sans"
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-        {/* Left Side: Single Group Photo */}
+      <motion.div
+        initial={{ gap: '8px' }}
+        whileInView={{ gap: '48px' }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 items-center"
+      >
+        {/* Left Side: Background-less Group Photo with Framer Motion Gap / Breathing Animation */}
         <motion.div
-          initial={{ opacity: 0, x: -36 }}
-          whileInView={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, x: -36, scale: 0.96 }}
+          whileInView={{ opacity: 1, x: 0, scale: 1 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6 relative"
+          className="lg:col-span-6 relative flex items-center justify-center"
         >
-          <motion.div
-            whileHover={{ scale: 1.015 }}
-            transition={{ duration: 0.35 }}
-            className="relative rounded-3xl overflow-hidden shadow-xl"
-          >
-            <img
-              src={image}
-              alt="Ilm-o-Umeed students and teachers group photo"
-              className="w-full h-full object-cover object-center"
-            />
-           
-          </motion.div>
-
-          {/* Subtle Gold Corner Accent */}
-          <div
-            aria-hidden="true"
-            className="hidden sm:block -z-10 absolute -bottom-4 -left-4 w-36 h-36 rounded-3xl bg-[#FFD700]/25"
+          <motion.img
+            src={image}
+            alt="Ilm-o-Umeed students and teachers group photo"
+            animate={{
+              y: [0, -8, 0],
+              scale: [1, 1.015, 1],
+            }}
+            transition={{
+              duration: 4.5,
+              repeat: Infinity,
+              ease: 'easeInOut',
+            }}
+            whileHover={{
+              scale: 1.03,
+              y: -10,
+            }}
+            className="w-full h-auto max-h-[580px] object-contain select-none bg-transparent"
           />
         </motion.div>
 
@@ -156,11 +183,11 @@ export default function AboutSection({ image = groupCampusImg }) {
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="lg:col-span-6 text-left"
         >
-          <span className="inline-block text-xs sm:text-sm font-extrabold tracking-widest uppercase text-[#FFD700] drop-shadow-[0_1px_0_rgba(4,30,66,0.2)]">
+          <span className="inline-block text-xs sm:text-sm font-semibold tracking-widest uppercase text-[#FFD700] drop-shadow-[0_1px_0_rgba(4,30,66,0.2)]">
             WELCOME TO ILM-O-UMEED
           </span>
 
-          <h2 className="mt-2 text-3xl sm:text-4xl lg:text-[44px] font-extrabold text-[#041E42] leading-[1.12] tracking-tight">
+          <h2 className="mt-2 text-3xl sm:text-4xl lg:text-[48px] font-bold text-[#041E42] leading-[1.12] tracking-tight">
             A Place Where Every Child Can Shine
           </h2>
 
@@ -184,27 +211,49 @@ export default function AboutSection({ image = groupCampusImg }) {
             </motion.a>
           </div>
 
-          {/* Counters Card with 3D Icons */}
+          {/* Counters Card (No top border bar + Framer Motion Hover) */}
           <motion.div
             ref={statsRef}
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, delay: 0.1 }}
-            className="mt-8 rounded-3xl bg-white border border-slate-200/80 shadow-[0_14px_38px_rgba(4,30,66,0.08)] overflow-hidden"
+            whileHover={{
+              y: -6,
+              scale: 1.01,
+              borderColor: 'rgba(255, 215, 0, 0.7)',
+              boxShadow: '0 22px 48px rgba(4, 30, 66, 0.14)',
+            }}
+            className="group/card relative mt-8 rounded-3xl bg-white border border-slate-200/80 shadow-[0_14px_38px_rgba(4,30,66,0.08)] overflow-hidden transition-colors duration-300"
           >
-            {/* Top Gold Accent Bar */}
-            <div className="h-1.5 w-full bg-gradient-to-r from-[#041E42] via-[#FFD700] to-[#041E42]" />
+            {/* Subtle Gold Sheen Sweep on Hover */}
+            <motion.div
+              aria-hidden="true"
+              initial={{ x: '-120%', opacity: 0 }}
+              whileHover={{ x: '220%', opacity: 0.35 }}
+              transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-[#FFD700]/60 to-transparent skew-x-[-18deg]"
+            />
 
-            <div className="p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {STATS.map((stat) => (
+            <motion.div
+              initial={{ gap: '12px' }}
+              animate={statsInView ? { gap: '24px' } : { gap: '12px' }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+              className="relative z-10 p-5 sm:p-7 grid grid-cols-1 sm:grid-cols-3"
+            >
+              {STATS.map((stat, idx) => (
                 <motion.div
                   key={stat.id}
                   whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 22 }}
                   className="flex items-start gap-3.5 text-left rounded-2xl p-2 hover:bg-slate-50/90 transition-colors"
                 >
-                  <Stat3DIcon color={stat.color} />
+                  <Stat3DAnimatedIcon
+                    Icon={stat.Icon}
+                    accent={stat.accent}
+                    iconColor={stat.iconColor}
+                    index={idx}
+                  />
 
                   <div className="leading-tight">
                     <div className="text-2xl sm:text-[26px] font-extrabold text-[#041E42]">
@@ -220,10 +269,10 @@ export default function AboutSection({ image = groupCampusImg }) {
                   </div>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
           </motion.div>
         </motion.div>
-      </div>
+      </motion.div>
     </section>
   );
 }
