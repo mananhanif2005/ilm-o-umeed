@@ -133,7 +133,7 @@ export default function CampusSection({
     <section
       ref={sectionRef}
       id="campus"
-      className="relative w-full min-h-[580px] lg:h-[620px] lg:min-h-[620px] overflow-hidden flex items-center font-sans"
+      className="relative w-full min-h-[580px] lg:h-[620px] lg:min-h-[620px] overflow-hidden flex items-center font-sans scroll-mt-32"
     >
       {/* 1. Full Background Image */}
       <motion.div

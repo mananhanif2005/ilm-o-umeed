@@ -154,10 +154,10 @@ export default function Footer({ logoImage = crestLogo }) {
                 className="w-16 h-16 sm:w-20 sm:h-20 object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.4)]"
               />
               <div className="leading-tight">
-                <div className="text-xl sm:text-2xl font-black tracking-wide text-white">
+                <div className="text-xl sm:text-2xl font-bold tracking-wide text-white">
                   ILM-O-UMEED
                 </div>
-                <div className="text-xs sm:text-sm font-extrabold tracking-widest text-[#FFD700]">
+                <div className="text-xs sm:text-sm font-bold tracking-widest text-[#FFD700]">
                   SCHOOL SYSTEM
                 </div>
                 <div className="mt-1 text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-200">

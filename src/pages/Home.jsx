@@ -6,6 +6,8 @@ import AcademicsSection from '../components/home-page/AcademicsSection'
 import AdmissionsSection from '../components/home-page/AdmissionsSection'
 import CampusSection from '../components/home-page/CampusSection'
 import ContactSection from '../components/home-page/ContactSection'
+import TestimonialsSection from '../components/home-page/TestimonialsSection'
+import FaqSection from '../components/home-page/FaqSection'
 
 
 const Home = () => {
@@ -18,6 +20,8 @@ const Home = () => {
 <AdmissionsSection />
 <CampusSection />
 <ContactSection />
+<TestimonialsSection />
+<FaqSection />
 
   
   

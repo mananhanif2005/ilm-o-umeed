@@ -138,7 +138,7 @@ export default function AboutSection({ image = groupCampusImg }) {
   return (
     <section
       id="about"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24 overflow-hidden font-sans"
+      className="w-full bg-white py-16 sm:py-20 lg:py-24 overflow-hidden font-sans scroll-mt-32"
     >
       <motion.div
         initial={{ gap: '8px' }}

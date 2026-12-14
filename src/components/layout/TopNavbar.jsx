@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useMotionValueEvent } from 'framer-motion';
 import { Phone, Mail, MapPin } from 'lucide-react';
 import {
@@ -64,15 +64,15 @@ const TopNavbar = () => {
         duration: 0.35,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className="w-full fixed top-0 left-0 right-0 bg-gradient-to-r from-[#041E42] via-[#09326C] to-[#041E42] text-white border-b border-[#FFD700]/30 overflow-hidden z-50 font-sans"
+      className="w-full fixed top-0 left-0 right-0 bg-gradient-to-r from-[#041E42] via-[#09326C] to-[#041E42] text-white border-b border-[#FFD700]/30 z-50 font-sans"
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12 py-2 flex flex-wrap items-center justify-between gap-3 text-xs sm:text-[13px]">
+      <div className="max-w-[1600px] mx-auto px-3 sm:px-8 lg:px-12 py-2 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 sm:gap-3 text-xs sm:text-[13px]">
 
         {/* Contact Information */}
-        <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+        <div className="w-full sm:w-auto flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-6">
           <a
             href="tel:+923001234567"
-            className="flex items-center gap-2 hover:text-[#FFD700] transition-colors"
+            className="flex items-center gap-2 whitespace-nowrap hover:text-[#FFD700] transition-colors"
           >
             <span className="w-6 h-6 rounded-full bg-[#FFD700]/15 border border-[#FFD700]/40 flex items-center justify-center text-[#FFD700] shrink-0">
               <Phone className="w-3.5 h-3.5" />
@@ -82,7 +82,7 @@ const TopNavbar = () => {
 
           <a
             href="mailto:info@ilmoumeed.edu.pk"
-            className="flex items-center gap-2 hover:text-[#FFD700] transition-colors"
+            className="flex items-center gap-2 whitespace-nowrap hover:text-[#FFD700] transition-colors"
           >
             <span className="w-6 h-6 rounded-full bg-[#FFD700]/15 border border-[#FFD700]/40 flex items-center justify-center text-[#FFD700] shrink-0">
               <Mail className="w-3.5 h-3.5" />
@@ -101,7 +101,7 @@ const TopNavbar = () => {
         </div>
 
         {/* Right Side */}
-        <div className="flex items-center gap-4 sm:gap-6 ml-auto">
+        <div className="w-full sm:w-auto flex items-center justify-end gap-4 sm:gap-6 sm:ml-auto">
           <div className="hidden sm:flex items-center gap-2.5 text-xs font-medium text-slate-100">
             <a href="/parent-portal" className="hover:text-[#FFD700] transition-colors">
               Parent Portal

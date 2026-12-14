@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import {
   MapPin,
@@ -80,7 +80,7 @@ export default function ContactSection({ showcaseImage = contactImg }) {
   return (
     <section
       id="contact"
-      className="relative w-full bg-white py-16 sm:py-20 lg:py-24 overflow-hidden font-sans"
+      className="relative w-full bg-white py-16 sm:py-20 lg:py-24 overflow-hidden font-sans scroll-mt-32"
     >
       {/* Subtle Background Glow */}
       <div
@@ -111,24 +111,24 @@ export default function ContactSection({ showcaseImage = contactImg }) {
       </motion.svg>
 
       <div className="relative z-20 max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-y-10 sm:gap-y-12 lg:gap-10 items-center">
           {/* 1. Left Curved Showcase Image (No outer border/BG wrapper) */}
           <motion.div
             initial={{ opacity: 0, x: -36, scale: 0.97 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4"
+            className="w-full max-w-lg mx-auto lg:max-w-none lg:mx-0 lg:col-span-4"
           >
             <motion.div
               whileHover={{ scale: 1.02, y: -4 }}
               transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-              className="group relative overflow-hidden "
+              className="group relative aspect-[4/3] sm:aspect-[16/10] lg:aspect-[4/5] overflow-hidden"
             >
               <img
                 src={showcaseImage}
                 alt="Ilm-o-Umeed study desk and library"
-                className="w-full h-full object-cover object-center "
+                className="absolute inset-0 w-full h-full object-cover object-center"
               />
             </motion.div>
           </motion.div>
@@ -139,7 +139,7 @@ export default function ContactSection({ showcaseImage = contactImg }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4 text-center lg:text-left"
+            className="w-full min-w-0 lg:col-span-4 text-center lg:text-left"
           >
             <div className="inline-flex items-center justify-center lg:justify-start gap-2.5">
               <span className="h-[1.5px] w-8 bg-[#FFD700]" />
@@ -149,21 +149,21 @@ export default function ContactSection({ showcaseImage = contactImg }) {
               <span className="h-[1.5px] w-8 bg-[#FFD700]" />
             </div>
 
-            <h2 className="mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight text-[#041E42] leading-tight">
+            <h2 className="mt-2 text-3xl min-[380px]:text-4xl sm:text-5xl font-extrabold tracking-tight text-[#041E42] leading-tight">
               Contact <span className="text-[#e6b800]">Us</span>
             </h2>
 
-            <p className="mt-2 text-sm sm:text-base font-medium text-slate-600">
+            <p className="mt-2 mx-auto max-w-md text-sm sm:text-base font-medium text-slate-600">
               We are here to help you. Feel free to reach out!
             </p>
 
             {/* Contact Rows with Gap Expansion Animation */}
             <motion.div
               ref={contactListRef}
-              initial={{ gap: '6px' }}
-              animate={listInView ? { gap: '16px' } : { gap: '6px' }}
+              initial={{ gap: '12px' }}
+              animate={listInView ? { gap: '16px' } : { gap: '12px' }}
               transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-7 flex flex-col items-center lg:items-start"
+              className="mx-auto mt-7 flex w-full max-w-md flex-col items-stretch lg:mx-0 lg:items-start"
             >
               {CONTACT_ITEMS.map((item, idx) => {
                 const IconComp = item.Icon;
@@ -177,21 +177,21 @@ export default function ContactSection({ showcaseImage = contactImg }) {
                     rel={item.external ? 'noreferrer' : undefined}
                     whileHover={{ x: 6 }}
                     whileTap={{ scale: 0.98 }}
-                    className="group flex items-center gap-4 text-left"
+                    className="group flex w-full min-w-0 items-center gap-3 text-left sm:gap-4"
                   >
                     <motion.span
                       whileHover={{ scale: 1.12, rotate: -6 }}
                       transition={{ type: 'spring', stiffness: 320, damping: 18 }}
-                      className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-[0_8px_18px_rgba(4,30,66,0.2)] transition-colors duration-300 ${
+                      className={`h-12 w-12 sm:h-14 sm:w-14 rounded-full flex items-center justify-center shrink-0 shadow-[0_8px_18px_rgba(4,30,66,0.2)] transition-colors duration-300 ${
                         isHighlightIcon
                           ? 'bg-gradient-to-br from-[#041E42] to-[#09326C] text-[#FFD700] group-hover:from-[#FFD700] group-hover:to-[#e6b800] group-hover:text-[#041E42]'
                           : 'bg-[#09326C]/90 text-white group-hover:bg-[#041E42] group-hover:text-[#FFD700]'
                       }`}
                     >
-                      <IconComp className="w-5 h-5" />
+                      <IconComp className="h-5 w-5 sm:h-6 sm:w-6" />
                     </motion.span>
 
-                    <span className="text-sm sm:text-[15px] font-semibold text-[#041E42] group-hover:text-[#09326C] transition-colors">
+                    <span className="min-w-0 break-words text-sm sm:text-[15px] font-semibold text-[#041E42] group-hover:text-[#09326C] transition-colors">
                       {item.label}
                     </span>
                   </motion.a>
@@ -206,7 +206,7 @@ export default function ContactSection({ showcaseImage = contactImg }) {
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4"
+            className="w-full min-w-0 lg:col-span-4"
           >
             <div className="rounded-[28px] bg-white border border-slate-200/90 shadow-[0_20px_50px_rgba(4,30,66,0.12)] overflow-hidden">
               {/* Navy Header Bar with Simple Animated Airplane */}

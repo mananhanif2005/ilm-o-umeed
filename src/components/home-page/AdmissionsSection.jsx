@@ -85,7 +85,7 @@ export default function AdmissionsSection({ bgImage = admissionsBgImg }) {
     <section
       ref={sectionRef}
       id="admissions"
-      className="relative w-full min-h-[600px] lg:min-h-[680px] overflow-hidden flex items-center font-sans"
+      className="relative w-full min-h-[600px] lg:min-h-[680px] overflow-hidden flex items-center font-sans scroll-mt-32"
     >
       {/* Single Background Image */}
       <motion.div

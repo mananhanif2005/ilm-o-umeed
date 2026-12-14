@@ -43,7 +43,8 @@ export default function Hero({ heroImage = heroCampusImg }) {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate min-h-[600px] lg:min-h-screen w-full overflow-hidden flex items-center font-sans"
+      id="hero"
+      className="relative isolate min-h-[600px] lg:min-h-screen w-full overflow-hidden py-14 flex items-center font-sans scroll-mt-32"
     >
       {/* Single Background Image with Scroll Parallax */}
       <motion.div
@@ -53,7 +54,7 @@ export default function Hero({ heroImage = heroCampusImg }) {
         <img
           src={heroImage}
           alt="Ilm-o-Umeed Campus and Student"
-          className="w-full h-full object-cover object-left lg:object-top"
+          className="w-full h-full object-cover object-left lg:object-top-left"
         />
       </motion.div>
 

@@ -139,7 +139,7 @@ export default function AcademicsSection() {
   return (
     <section
       id="academics"
-      className="w-full bg-white py-16 sm:py-20 lg:py-14 overflow-hidden font-sans"
+      className="w-full bg-white py-16 sm:py-20 lg:py-14 overflow-hidden font-sans scroll-mt-32"
     >
       <div className="max-w-[1600px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Section Header */}
@@ -164,14 +164,14 @@ export default function AcademicsSection() {
         </motion.div>
 
         {/* Mobile: 1 Card at a time horizontal scroll | Desktop: 4-col grid with gap expansion */}
-        <div className="mt-14 pt-6 pl-3 sm:pl-0">
+        <div className="mt-14 sm:pt-6">
           <motion.div
             ref={gridRef}
             onScroll={syncScrollState}
             initial={{ gap: '10px' }}
             animate={gridInView ? { gap: '28px' } : { gap: '10px' }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth pb-3 pr-3 sm:pr-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth pt-6 pl-3 pb-3 pr-3 sm:pt-0 sm:pl-0 sm:pr-0 sm:pb-0 sm:overflow-visible sm:grid sm:grid-cols-2 lg:grid-cols-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {PROGRAMS.map((program, idx) => {
               const IconComp = program.Icon;
@@ -179,7 +179,9 @@ export default function AcademicsSection() {
               return (
                 <motion.article
                   key={program.id}
+                  id={`program-${program.id}`}
                   data-program-card
+                  className="group relative shrink-0 w-[calc(100vw-2.75rem)] snap-center sm:w-auto sm:shrink rounded-3xl bg-[#F4F7FB] border border-slate-200/80 shadow-[0_12px_32px_rgba(4,30,66,0.07)] flex flex-col text-left transition-colors duration-300 scroll-mt-32"
                   custom={idx}
                   variants={cardVariants}
                   initial="hidden"
@@ -190,7 +192,6 @@ export default function AcademicsSection() {
                     boxShadow: '0 24px 48px rgba(4, 30, 66, 0.14)',
                   }}
                   transition={{ type: 'spring', stiffness: 290, damping: 24 }}
-                  className="group relative shrink-0 w-[calc(100vw-2.75rem)] snap-center sm:w-auto sm:shrink rounded-3xl bg-[#F4F7FB] border border-slate-200/80 shadow-[0_12px_32px_rgba(4,30,66,0.07)] flex flex-col text-left transition-colors duration-300"
                 >
                   {/* Floating Top-Left Circular Navy Badge Icon */}
                   <motion.div
